@@ -172,8 +172,8 @@ st.header("Results", icon=":material/insights:")
 counts = {lab: int((table["subtype"] == lab).sum()) for lab in ORDER}
 n = len(table)
 summary = ", ".join(f"{counts[lab]} {lab}" for lab in ORDER)
-with st.grid(3, gap="medium"):
-    for lab in ORDER:
+for col, lab in zip(st.columns(3, gap="medium"), ORDER, strict=True):
+    with col:
         with st.container(border=True, height="stretch"):
             st.badge(lab, color=BADGE[lab])
             st.metric(f"{lab} tumors", counts[lab], label_visibility="collapsed")
