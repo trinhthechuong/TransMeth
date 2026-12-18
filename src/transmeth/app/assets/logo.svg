@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="56" viewBox="0 0 260 56">
+  <g stroke="#FFFFFF" stroke-width="2">
+    <line x1="10" y1="40" x2="10" y2="22"/><line x1="26" y1="40" x2="26" y2="16"/>
+    <line x1="42" y1="40" x2="42" y2="26"/><line x1="4" y1="40" x2="48" y2="40"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="1.5">
+    <circle cx="10" cy="18" r="6" fill="#2980B9"/>
+    <circle cx="26" cy="12" r="6" fill="#E67E22"/>
+    <circle cx="42" cy="22" r="6" fill="#C0392B"/>
+  </g>
+  <text x="62" y="38" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" fill="#FFFFFF">Trans<tspan font-weight="400">Meth</tspan></text>
+</svg>

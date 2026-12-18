@@ -1,0 +1,80 @@
+# TransMeth app theme.
+# Chrome: CEA red #BF1714 (cea.fr) as it looks at 88% opacity over white (#C73330; buttons at 92%, #C42A27),
+# so it is less glaring; theme colors take no transparency, hence the blended solid values for the sidebar and primary buttons; the main page stays white so that the
+# subtype colors keep a neutral background. Layout, neutrals and Roboto from the SynOmicsBench docs;
+# data colors follow the manuscript figures (PMS-High #C0392B, PMS-Int #E67E22, PMS-Low #2980B9).
+# redColor / orangeColor / blueColor are set to the subtype colors so :red[...], :orange[...],
+# :blue[...] and the matching badges in the app use the manuscript palette.
+
+[theme]
+font = "Roboto:https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+codeFont = "'Roboto Mono':https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 15
+headingFontSizes = ["34px", "24px", "19px", "16px", "14px", "13px"]
+headingFontWeights = [400, 500, 500, 500, 500, 500]
+metricValueFontSize = "2.1rem"
+metricValueFontWeight = 500
+baseRadius = "4px"
+buttonRadius = "4px"
+linkUnderline = false
+showSidebarBorder = true
+paddingTop = "2rem"
+
+[theme.light]
+primaryColor = "#C42A27"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F7F9"
+textColor = "#1E2A30"
+linkColor = "#0D47A1"
+borderColor = "#E0E4E8"
+codeBackgroundColor = "#F0F2F5"
+codeTextColor = "#1E2A30"
+grayColor = "#607D8B"
+redColor = "#C0392B"
+orangeColor = "#E67E22"
+blueColor = "#2980B9"
+greenColor = "#1E8449"
+chartCategoricalColors = ["#C0392B", "#E67E22", "#2980B9", "#455A64", "#1E8449", "#8E44AD"]
+dataframeBorderColor = "#E0E4E8"
+dataframeHeaderBackgroundColor = "#F5F7F9"
+dataframeHeaderTextColor = "#455A64"
+
+[theme.light.sidebar]
+backgroundColor = "#C73330"
+secondaryBackgroundColor = "#B32522"
+textColor = "#FFFFFF"
+borderColor = "#E3928F"
+primaryColor = "#FFFFFF"
+linkColor = "#FFFFFF"
+codeBackgroundColor = "#B32522"
+codeTextColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#C42A27"
+backgroundColor = "#14181B"
+secondaryBackgroundColor = "#1E2428"
+textColor = "#E8ECEF"
+linkColor = "#90CAF9"
+borderColor = "#2E363C"
+codeBackgroundColor = "#232A2F"
+codeTextColor = "#E8ECEF"
+grayColor = "#90A4AE"
+redColor = "#E05A4C"
+orangeColor = "#F0964A"
+blueColor = "#5DADE2"
+greenColor = "#52BE80"
+chartCategoricalColors = ["#E05A4C", "#F0964A", "#5DADE2", "#B0BEC5", "#52BE80", "#BB8FCE"]
+dataframeBorderColor = "#2E363C"
+dataframeHeaderBackgroundColor = "#1E2428"
+dataframeHeaderTextColor = "#E8ECEF"
+
+[theme.dark.sidebar]
+backgroundColor = "#8F1A18"
+secondaryBackgroundColor = "#7A1614"
+textColor = "#FFFFFF"
+borderColor = "#C0605C"
+primaryColor = "#FFFFFF"
+linkColor = "#FFFFFF"
+codeBackgroundColor = "#7A1614"
+codeTextColor = "#FFFFFF"

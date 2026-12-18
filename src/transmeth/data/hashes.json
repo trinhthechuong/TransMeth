@@ -1,0 +1,11 @@
+{
+ "example_pms.csv.gz": "e0b92a4e46bfe3bf3e32666176e1b8cd8507716d27896ffcd4c70389e9d71231",
+ "example_rna.csv": "b6abe98e2a82c306a6d4e681f7db77a4e641c2c6523facaa68f19d0a828a6ef2",
+ "gene_aliases.json": "852359ca4be7bf95da80beac0a97bc8bbf0075e87668a47180bbc0f666c5a50c",
+ "kegg186_members.json": "361eb52a341b7084c4a4b06030bd7bebe397482eefb3d46c688c84a3f9179822",
+ "pms_ovr.json": "edc959ed7c016ba88e40a3581367762046d0f80ff966891cbd00266b43fc00e9",
+ "probe_gene_map.csv.gz": "1cca4984e1aa8023199d16fff7ed00385a58690e2faffb9531e2b7397db2c90a",
+ "reference/sato_log2.npz": "2296a2b78c6dbe6401bdf8ec4af9ea18bab445580960bbe5203e07df349147a8",
+ "reference/tcga_log2.npz": "e6be07615969a2acd35fc70822fd59dd8859ebf879c318cb25936e1b54298338",
+ "transmeth.json": "b3e39346bd6dd78b9ebc446f7c71dbd6f10967f950d652501697056ef652c8b1"
+}

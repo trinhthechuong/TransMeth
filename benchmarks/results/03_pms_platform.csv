@@ -1,0 +1,3 @@
+scenario,gene_coverage,pathway_coverage,agreement
+"EPIC tumors, 450K probe content",0.968,1.0,0.995
+"450K tumors, EPIC probe content",0.968,1.0,0.975

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- No network access: this page cannot send or load anything. Files are read on this computer only. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="TransMeth {{VERSION}} (web/build.py)">
+<title>TransMeth: PMS subtypes of ccRCC</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <svg class="logo" viewBox="0 0 260 56" role="img" aria-label="TransMeth">
+    <g class="stem" stroke-width="2"><line x1="10" y1="40" x2="10" y2="22"/><line x1="26" y1="40" x2="26" y2="16"/><line x1="42" y1="40" x2="42" y2="26"/><line x1="4" y1="40" x2="48" y2="40"/></g>
+    <g class="dots"><circle cx="10" cy="18" r="6" fill="#2980B9"/><circle cx="26" cy="12" r="6" fill="#E67E22"/><circle cx="42" cy="22" r="6" fill="#C0392B"/></g>
+    <text x="62" y="38" font-weight="500">Trans<tspan font-weight="400">Meth</tspan></text>
+  </svg>
+  <span class="label">Model</span>
+  <div class="seg" role="group" aria-label="Model">
+    <button type="button" data-model="rna" aria-pressed="true">RNA expression</button>
+    <button type="button" data-model="pms" aria-pressed="false">DNA methylation</button>
+  </div>
+  <p class="hint" id="model-hint"></p>
+  <div id="rna-opts">
+    <label class="toggle"><input type="checkbox" id="allow-missing"> Score with missing model genes</label>
+    <p class="hint">Gene pairs with a missing gene are set to 0. Labels become unreliable.</p>
+  </div>
+  <label class="label" for="orient">Table orientation</label>
+  <select id="orient">
+    <option value="auto">Detect automatically</option>
+    <option value="rows" id="opt-rows">Genes in rows</option>
+    <option value="cols">Tumors in rows</option>
+  </select>
+  <details>
+    <summary>About</summary>
+    <p>TransMeth {{VERSION}}, offline app. For research use only: validated retrospectively, not a medical device,
+      not for treatment decisions.</p>
+    <p>This file runs entirely in your browser and blocks every network connection. Tables are read on this
+      computer, only the rows the models need are kept in memory, and nothing is stored or sent.</p>
+    <p>Batch correction (ComBat) is not available here; use the Python package for it.</p>
+  </details>
+</aside>
+
+<main>
+  <h1>Pathway methylation subtypes of ccRCC</h1>
+  <div class="badges">
+    <span class="badge">Research use only</span>
+    <span class="badge primary" id="model-badge">TransMeth</span>
+    <span class="badge safe">Offline: data stay on this computer</span>
+  </div>
+  <p class="lead" id="lead"></p>
+
+  <details class="card">
+    <summary>What do the subtypes mean?</summary>
+    <p><span class="chip" style="--c:#C0392B">PMS-High</span> aggressive tumors with low angiogenesis and high
+      proliferation. In retrospective analyses of four randomized trials, these patients had longer progression-free
+      survival with immune checkpoint inhibitor&#8211;based therapy than with the comparator.</p>
+    <p><span class="chip" style="--c:#E67E22">PMS-Int</span> intermediate.</p>
+    <p><span class="chip" style="--c:#2980B9">PMS-Low</span> tumors with high angiogenesis; no benefit of immune
+      checkpoint inhibitor&#8211;based therapy was detected in this group.</p>
+    <p class="hint">The TransMeth score is the predicted probability of PMS-High: PMS-Low below 0.47, PMS-High from 0.68.</p>
+  </details>
+
+  <h2>Data</h2>
+  <div class="card">
+    <div class="drop" id="drop">
+      <button type="button" class="btn" id="choose">Choose a file</button>
+      <span class="hint">&nbsp;or drop it here &middot; CSV, TSV or TXT, optionally .gz</span>
+      <input type="file" id="file" hidden accept=".csv,.tsv,.txt,.gz,.xlsx,.xls">
+      <p class="hint" id="input-help"></p>
+      <p class="hint" id="rna-genes">Genes used by TransMeth: <span id="rna-gene-list"></span>.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn secondary" id="example">Use example data</button>
+      <span class="hint">Twenty CPTAC tumors, the external validation cohort of both models.</span>
+    </div>
+    <div class="progress" id="progress" hidden>
+      <div class="track"><span id="progress-bar"></span></div>
+      <p class="hint" id="progress-text"></p>
+    </div>
+    <div id="data-status"></div>
+    <div class="alert error" id="error" role="alert" hidden><strong>Could not score the tumors</strong><span id="error-text"></span></div>
+  </div>
+
+  <div id="results" hidden>
+    <h2>Results</h2>
+    <div class="cards3" id="cards"></div>
+    <div class="card">
+      <h3 id="chart-title"></h3>
+      <div class="legend"><span class="chip" style="--c:#2980B9">PMS-Low</span><span class="chip" style="--c:#E67E22">PMS-Int</span><span class="chip" style="--c:#C0392B">PMS-High</span></div>
+      <div id="chart"></div>
+      <p class="hint" id="chart-caption"></p>
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table id="table"></table></div>
+      <div class="row">
+        <button type="button" class="btn" id="dl-csv">Download results</button>
+        <button type="button" class="btn secondary" id="dl-qc">Download quality report</button>
+      </div>
+    </div>
+    <h2>Quality report</h2>
+    <div class="card" id="qc"></div>
+  </div>
+
+  <footer>TransMeth {{VERSION}} &middot; For research use only. Built from the fitted models of the TransMeth
+    Python package; its test suite checks that this file gives the same results.</footer>
+</main>
+</div>
+
+<script id="tm-assets" type="application/json">{{ASSETS}}</script>
+<script id="ex-rna" type="text/plain">{{EXAMPLE_RNA}}</script>
+<script id="ex-pms" type="text/plain">{{EXAMPLE_PMS}}</script>
+<script id="tm-core">
+{{CORE}}
+</script>
+<script id="tm-app">
+{{APP}}
+</script>
+</body>
+</html>

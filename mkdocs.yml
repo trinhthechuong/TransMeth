@@ -1,0 +1,11 @@
+site_name: TransMeth
+site_description: Pathway methylation subtypes of ccRCC from tumor RNA or DNA methylation
+repo_url: https://github.com/trinhthechuong/TransMeth
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+nav:
+  - Home: index.md
+  - Python package: python.md
+  - Graphical app: app.md
+markdown_extensions: [admonition, tables, pymdownx.superfences]
